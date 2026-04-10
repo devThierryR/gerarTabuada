@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabuada</title>
+    <style>
+    body{
+        font-family: sans-serif;
+        display: flex; /* muda para flex */
+        justify-content: center; /* centraliza horizontal */
+        align-items: center; /* centraliza vertical */
+        height: 100vh; /* ocupa a tela inteira */
+        background: linear-gradient(to right, #000000, #362bff);
+        flex-direction: column;
+    }
+
+    h1{
+        color: white;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    main{
+        width: 300px; /* tamanho mais controlado */
+        background-color: white;
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+    }
+
+    input{
+        border: 2px solid black;
+        margin: 10px 0;
+        padding: 8px;
+        width: 80%;
+        border-radius: 20px;
+        outline: none;
+    }
+
+    input:focus{
+        border-color:#362bff;
+    }
+
+    #tabuada{
+        cursor: pointer;
+        background-color: #362bff;
+        color: white;
+        border: none;
+        border-radius: 15px;
+    }
+
+    #tabuada:hover{
+        transform:scale(1.2);
+    }
+
+    #result{
+        margin-top: 15px;
+        text-align: left;
+    }
+
+    </style>
+</head>
+<body>
+    <header>
+    <h1>Tabuada</h1>
+
+    </header>
+
+    <main>
+        <input type="number" name="Numero" id="Numero" placeholder="Digite um numero">
+        <input type="button" id="tabuada" value="Gerar Tabuada">
+        <div id="result"></div>
+
+        <ul id="validar"></ul>
+    </main>
+
+    <script>
+    let num = document.getElementById("Numero");
+    const result = document.getElementById("result");
+    let tabuada = document.getElementById("tabuada");
+    const validar = document.getElementById("validar");
+    tabuada.addEventListener('click', clicar);
+
+        num.addEventListener('keydown', function(event){
+        if(event.key === 'Enter'){
+            clicar();
+            num.value = " ";
+        }
+        
+    });
+
+    function clicar(){
+        result.innerHTML = "";
+
+        let numero = Number(num.value);
+
+
+        if(numero > 100 || numero < 1){
+            result.innerHTML += `O numero ${numero} não é aceito`;
+        }else{
+             for(let i = 1; i <= 10; i++){
+            let res = numero * i;
+            result.innerHTML += `${numero} x ${i} = ${res} <br>`;
+        }
+        }
+    }
+
+</script>
+
+</body>
+</html>
